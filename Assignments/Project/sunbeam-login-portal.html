@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunbeam — Login Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunbeam-gold': '#F5A623',
+        'on-sunbeam-gold': '#1A1C1F',
+        'amber-accent': '#D97707',
+        'on-amber-accent': '#2A2A2A',
+        'light-primary': '#002A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001C3B',
+        'light-secondary': '#006D30',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5FFCA',
+        'light-on-secondary-container': '#00210A',
+        'light-tertiary': '#904D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E8ED',
+        'light-surface-container-highest': '#E2E2E7',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#DFE2ED',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#737780',
+        'light-outline-variant': '#C3C6D1',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#A7C8FF',
+        'dark-primary': '#A7C8FF',
+        'dark-on-primary': '#003060',
+        'dark-primary-container': '#134074',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#79DB8D',
+        'dark-on-secondary': '#003916',
+        'dark-secondary-container': '#005323',
+        'dark-on-secondary-container': '#C5FFCA',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFEDE3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C1F',
+        'dark-surface-container': '#1E2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#43474F',
+        'dark-on-surface-variant': '#C3C6D1',
+        'dark-outline': '#8D919A',
+        'dark-outline-variant': '#43474F',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#395F95',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="sunbeam-login-portal.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand & Workflow Panel -->
+    <aside class="lg:col-span-5 bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-on-primary/10 border border-light-on-primary/20 flex items-center justify-center shrink-0">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 5V9M16 23V27M5 16H9M23 16H27M8.22 8.22L11.05 11.05M20.95 20.95L23.78 23.78M23.78 8.22L20.95 11.05M11.05 20.95L8.22 23.78" stroke="#F5A623" stroke-width="2.4" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="5" fill="#F5A623"></circle>
+            </svg>
+          </div>
+          <div>
+            <p class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Sunbeam</p>
+            <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Course Management System</p>
+          </div>
+        </div>
+
+        <!-- Hero Copy -->
+        <div class="flex flex-col gap-gutter-md mt-gutter-sm">
+          <h1 class="font-headline text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+            Manage, track, and verify every academic session.
+          </h1>
+          <p class="font-body text-body-lg text-light-inverse-primary text-pretty max-w-prose" data-design-text-token="body-lg">
+            One unified portal for course coordinators to configure schedules and verify logs, and for teaching staff to record daily lectures.
+          </p>
+        </div>
+
+        <!-- Campus Illustration -->
+        <div class="overflow-hidden rounded-md border border-light-on-primary/20">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-OqsnIBBg30HctH-GEOI3XshtlANuoT8cOEzQ0qCJJbcclWbqnRRWuQDobALT1bA7PXJaRFioVF-ByBEWd9D3JS56MAV-y5JSCDuEspRqiEAeqN_3Mb8K_oiRh0aTdBsOg04L3TXzGzcvfrw1LzpX52RpkFCMTXb5vrpYjrCQYrWOAkX5n7D7Ivlw-QtqwDqXiqWCwtBHZNvilDMbvlzt53CttZZMQXkqUxNdV2-zNFdyM4MslEKnH3P-2E3VMbfQabn8" alt="Sunbeam academic campus in morning light" class="w-full h-44 object-cover">
+        </div>
+
+        <!-- 4-Stage Workflow Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-on-primary/10 border border-light-on-primary/15">
+            <span class="material-symbols-outlined text-[20px] text-sunbeam-gold shrink-0 mt-0.5" aria-hidden="true">admin_panel_settings</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">System Setup</p>
+              <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Staff, courses &amp; schedules</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-on-primary/10 border border-light-on-primary/15">
+            <span class="material-symbols-outlined text-[20px] text-sunbeam-gold shrink-0 mt-0.5" aria-hidden="true">event_note</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Daily Logs</p>
+              <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Topics, hours &amp; attendance</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-on-primary/10 border border-light-on-primary/15">
+            <span class="material-symbols-outlined text-[20px] text-sunbeam-gold shrink-0 mt-0.5" aria-hidden="true">verified</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Admin Verification</p>
+              <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Approve or reject with remarks</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-on-primary/10 border border-light-on-primary/15">
+            <span class="material-symbols-outlined text-[20px] text-sunbeam-gold shrink-0 mt-0.5" aria-hidden="true">analytics</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Reports &amp; Analytics</p>
+              <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Workload &amp; completion exports</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Footer -->
+      <div class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-light-on-primary/15">
+        <span class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Academic Term 2026–27</span>
+        <span class="font-mono text-mono-md text-light-inverse-primary tabular-nums" data-design-text-token="mono-md">v2.4 Portal</span>
+      </div>
+    </aside>
+
+    <!-- Right Sign-In Workspace -->
+    <main class="lg:col-span-7 bg-light-surface p-gutter-lg sm:p-gutter-xl flex items-center justify-center">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+        <!-- Role Switcher -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-lg shadow-light-primary/5 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm mb-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-sunbeam-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Sunbeam Academic Portal</span>
+            </span>
+            <h2 id="portal-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sign in to your portal</h2>
+            <p id="portal-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Select your role to access your assigned schedule or coordinator workspace.
+            </p>
+          </div>
+
+          <!-- Role Tabs -->
+          <div role="tablist" aria-label="Portal Role" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <button id="tab-staff" type="button" role="tab" aria-selected="true" onclick="selectRole(&#39;staff&#39;)" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md border border-light-outline-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">school</span>
+              <span data-design-text-token="label-md">Staff / Faculty</span>
+            </button>
+            <button id="tab-admin" type="button" role="tab" aria-selected="false" onclick="selectRole(&#39;admin&#39;)" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-md border border-transparent hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md">Admin / Coordinator</span>
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form onsubmit="return false;" class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Institutional Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="email-input" type="email" placeholder="ananya.deshmukh@sunbeaminfo.edu" inputmode="email" autocomplete="email" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+              </div>
+              <span id="email-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Sign in with your assigned faculty credentials.
+              </span>
+            </label>
+
+            <!-- Password Input -->
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</span>
+                <a href="#reset-password" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="password-input" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-10 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+                <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface p-1 rounded">
+                  <span id="password-eye" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Remember Device -->
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Keep me signed in on this workstation</span>
+            </label>
+
+            <!-- Primary Submit -->
+            <!-- COMPONENT: button-primary -->
+            <button id="signin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-80 transition-colors duration-state-change ease-state-change">
+              <span id="signin-btn-label" data-design-text-token="label-lg">Sign In to Staff Portal</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Role Routing Info -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Need portal access?</span>
+            <a href="#contact-coordinator" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Contact Course Coordinator</a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function selectRole(role) {
+      const tabStaff = document.getElementById('tab-staff');
+      const tabAdmin = document.getElementById('tab-admin');
+      const emailInput = document.getElementById('email-input');
+      const emailHint = document.getElementById('email-hint');
+      const btnLabel = document.getElementById('signin-btn-label');
+
+      if (role === 'staff') {
+        tabStaff.setAttribute('aria-selected', 'true');
+        tabStaff.className = 'flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md border border-light-outline-variant transition-colors duration-state-change';
+        tabAdmin.setAttribute('aria-selected', 'false');
+        tabAdmin.className = 'flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-md border border-transparent hover:text-light-on-surface transition-colors duration-state-change';
+        emailInput.placeholder = 'ananya.deshmukh@sunbeaminfo.edu';
+        emailHint.textContent = 'Sign in with your assigned faculty credentials.';
+        btnLabel.textContent = 'Sign In to Staff Portal';
+      } else {
+        tabAdmin.setAttribute('aria-selected', 'true');
+        tabAdmin.className = 'flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md border border-light-outline-variant transition-colors duration-state-change';
+        tabStaff.setAttribute('aria-selected', 'false');
+        tabStaff.className = 'flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-md border border-transparent hover:text-light-on-surface transition-colors duration-state-change';
+        emailInput.placeholder = 'coordinator@sunbeaminfo.edu';
+        emailHint.textContent = 'Sign in with your Course Coordinator or Admin credentials.';
+        btnLabel.textContent = 'Sign In to Admin Portal';
+      }
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password-input');
+      const eye = document.getElementById('password-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>
